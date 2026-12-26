@@ -1,221 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0f5">
-<title>dear diary ♡</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5d8">
+<title>Sunny Side Up ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --pink:#f7cddd;--pink2:#ffeaf1;--pink3:#fff5f8;--rose:#b85e82;
-  --yellow:#ffedaa;--yellow2:#fff8dc;--ink:#80536a;--muted:#a77e91;
-  --white:#fffdfd;--line:#f2d6e1;--shadow:0 12px 35px rgba(184,94,130,.10);
-}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#fff7fa 0%,#fff9e8 55%,#fff1f6 100%);color:var(--ink);font-family:'Nunito',sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.wrap{width:min(1050px,92%);margin:auto;padding:28px 0 55px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:52px;height:52px;border-radius:18px;background:var(--pink);display:grid;place-items:center;font-size:27px;box-shadow:var(--shadow)}
-h1{font-size:clamp(1.6rem,4vw,2.25rem);margin:0;color:var(--rose);letter-spacing:-1px}
-.sub{margin:1px 0 0;color:var(--muted);font-size:.9rem}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-.navbtn,.softbtn{border:1px solid var(--line);background:#fff9fb;color:var(--rose);padding:10px 15px;border-radius:14px;font-weight:800}
-.navbtn.active,.primary{background:var(--pink);border-color:var(--pink);color:#85435f}
-.hero{background:linear-gradient(110deg,#ffe5ee,#fff4c9);border:1px solid #f8e0df;border-radius:26px;padding:25px 28px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:after{content:"✿";position:absolute;right:25px;top:5px;font-size:85px;color:#fff9;transform:rotate(15deg)}
-.hero h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 5px;color:#a95e7c}
-.hero p{margin:0;color:#a77970}
-.hero .date{display:inline-block;margin-top:14px;background:#ffffffa8;border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:800}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
-.card h3{font-size:1.12rem;margin:0 0 5px;color:var(--rose)}
-.hint{font-size:.86rem;color:var(--muted);margin:0 0 14px}
-.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.mood{border:1.5px solid var(--line);background:#fff9fb;border-radius:16px;padding:12px 5px;color:var(--ink);font-weight:800;transition:.15s}
-.mood span{display:block;font-size:1.7rem;margin-bottom:3px}
-.mood.selected{background:#ffe5ee;border-color:#e8a9c1;transform:translateY(-2px);box-shadow:0 5px 12px #e8a9c133}
-.stars{display:flex;gap:7px}
-.star{border:0;background:transparent;color:#e9d9b4;font-size:2rem;padding:0 2px;transition:.12s}
-.star.on{color:#f1bd45}
-label{display:block;font-weight:800;font-size:.9rem;margin:14px 0 7px;color:#a65e7c}
-textarea{width:100%;resize:vertical;min-height:82px;border:1.5px solid var(--line);border-radius:15px;padding:12px 13px;background:#fffafd;color:var(--ink);outline:none}
-textarea:focus{border-color:#e7a9c0;box-shadow:0 0 0 3px #f7cddd55}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.primary,.softbtn{border-radius:14px;padding:11px 17px;font-weight:900}
-.primary{border:1px solid var(--pink)}
-.softbtn{background:#fff9df;border-color:#f2e3a9;color:#98763b}
-.status{font-size:.82rem;color:#9b7890;margin-left:auto;align-self:center}
-.side-note{background:var(--yellow2);border:1px solid #f3e7b7;border-radius:20px;padding:18px;color:#98763b}
-.side-note strong{display:block;margin-bottom:5px}
-.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.entry{border:1px solid var(--line);background:#fffafd;border-radius:16px;padding:14px;margin-top:10px}
-.entrytop{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.entrydate{font-weight:900;color:var(--rose)}
-.entry small{color:var(--muted)}
-.entry p{margin:7px 0 0;font-size:.9rem;white-space:pre-wrap}
-.entry-actions{display:flex;gap:7px}
-.tiny{border:1px solid var(--line);background:white;color:var(--rose);border-radius:10px;padding:6px 9px;font-weight:800}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-footer{text-align:center;color:#b58a9d;font-size:.82rem;padding:12px}
-.hidden{display:none!important}
-.privacy{font-size:.82rem;line-height:1.5;color:#98778a}
-@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.hero{padding:21px}.moods{grid-template-columns:repeat(2,1fr)}}
+:root{--butter:#f8e7a1;--butter2:#fff7d9;--cream:#fffdf4;--caramel:#9b704d;--brown:#76543d;--pink:#f4cbd5;--pink2:#fff0f3;--rose:#b96f86;--ink:#725744;--muted:#a88d78;--line:#efdfbd;--white:#fffefa;--shadow:0 12px 34px #98744d14}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(135deg,#fffaf0,#fff4f5 55%,#fff9df);color:var(--ink);font-family:Nunito, sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e7b6c5;outline-offset:2px}
+.hidden{display:none!important}.shell{width:min(1220px,95%);margin:auto;padding:22px 0 42px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:54px;height:54px;border-radius:19px;background:linear-gradient(145deg,#fff0b9,#f8dfe4);display:grid;place-items:center;font-size:29px;box-shadow:var(--shadow);border:1px solid #f2e2c2}.brand h1{font:900 clamp(1.4rem,3vw,2rem) Quicksand;margin:0;color:var(--caramel);letter-spacing:-1px}.tagline{margin:2px 0 0;color:var(--muted);font-size:.86rem}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn,.navbtn{border:1px solid var(--line);background:#fffefa;color:var(--brown);padding:10px 14px;border-radius:14px;font-weight:900;box-shadow:0 3px 10px #98744d0a}.btn.primary{background:var(--butter);border-color:#ecd88f;color:#765b36}.btn.pink{background:var(--pink2);border-color:#f0d2dc;color:#a45f77}.btn.small{padding:7px 10px;font-size:.83rem}.btn.danger{color:#a45f68;background:#fff4f3;border-color:#f1d7d5}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:17px;align-items:start}.sidebar{background:#fffdf7d9;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--shadow);position:sticky;top:14px}.side-label{text-transform:uppercase;letter-spacing:1.5px;font-size:.67rem;color:#b59a78;font-weight:900;padding:8px 10px 5px}.navbtn{width:100%;text-align:left;margin:3px 0;border:1px solid transparent;background:transparent;box-shadow:none;padding:10px 11px;color:#92765b}.navbtn.active{background:linear-gradient(100deg,#fff0c2,#fff0f3);border-color:#f0dfc1;color:#805b3d}.side-mascot{margin-top:13px;border-radius:18px;padding:13px;background:var(--butter2);text-align:center;border:1px dashed #e7d49d}.mascot{font-size:45px;line-height:1.2;filter:drop-shadow(0 3px 1px #a8784a18)}.side-mascot p{font-size:.78rem;color:#98784d;margin:5px 0 0}
+main{min-width:0}.hero{background:linear-gradient(115deg,#fff0bd,#fff0f4 72%);border:1px solid #f0dfc1;border-radius:25px;padding:23px 25px;margin-bottom:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"✿  ✧";position:absolute;right:18px;top:12px;color:#fff9;font-size:45px;letter-spacing:7px}.eyebrow{font-size:.75rem;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#a88a62}.hero h2{font:900 clamp(1.45rem,3.5vw,2.15rem) Quicksand;margin:5px 0;color:#9a704d}.hero p{margin:0;color:#9d806a}.date-pill{display:inline-block;margin-top:12px;background:#ffffffb8;border:1px solid #fff;border-radius:99px;padding:6px 11px;font-size:.8rem;font-weight:900;color:#98744e}
+.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:7px 2px 14px;flex-wrap:wrap}.page-head h2{font:900 1.45rem Quicksand;margin:0;color:#946d4d}.page-head p{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.one{grid-template-columns:1fr}.card{background:var(--white);border:1px solid var(--line);border-radius:21px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h3{font:900 1.02rem Quicksand;margin:0 0 5px;color:#98704f}.hint{font-size:.83rem;color:var(--muted);margin:0 0 13px}.field{margin:11px 0}.field label{display:block;font-size:.82rem;font-weight:900;color:#99704f;margin-bottom:6px}.field input,.field textarea,.field select,input,textarea,select{width:100%;border:1px solid #eadcc6;border-radius:13px;padding:10px 12px;background:#fffdfa;color:var(--ink)}textarea{min-height:92px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.muted{color:var(--muted);font-size:.82rem}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:.78rem;color:#9b8b76;margin-left:auto;align-self:center}
+.mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mood{border:1px solid var(--line);border-radius:14px;background:#fffaf2;padding:10px 5px;color:#88694d;font-weight:900}.mood span{display:block;font-size:1.45rem}.mood.selected{background:#fff0c1;border-color:#e5cc78;box-shadow:0 4px 12px #c9a55a22}.stars{display:flex;gap:5px}.star{border:0;background:none;color:#e9dcbf;font-size:1.9rem;padding:0}.star.on{color:#e6b843}
+.entry,.task,.goal,.routine,.event,.list-item{border:1px solid #efe3cf;border-radius:15px;padding:12px;margin-top:9px;background:#fffdfa}.entry-top,.item-top{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.entry strong,.item-title{color:#98704f}.entry p{white-space:pre-wrap;margin:7px 0 0;font-size:.88rem}.tiny-actions{display:flex;gap:6px}.empty{text-align:center;padding:24px;color:#ae977f;font-size:.9rem}.checkline{display:flex;gap:9px;align-items:center}.checkline input{width:auto;accent-color:#c59a59}.progress{height:9px;background:#f5eddd;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#efd27c,#edc2d0);border-radius:99px;width:0}
+.sticker-row{display:flex;gap:8px;flex-wrap:wrap}.sticker{font-size:1.65rem;background:#fff8e3;border:1px dashed #e6d6a9;border-radius:15px;padding:8px 10px}.quote{font:800 1.1rem Quicksand;line-height:1.5;color:#8c704f;background:#fff8e4;border:1px dashed #e7d39b;padding:18px;border-radius:17px}
+.cover{background:linear-gradient(145deg,#fffdf4,#fff0c7);border:2px solid #ead9ac;border-radius:23px;padding:25px;text-align:center;box-shadow:inset 0 0 0 6px #fff9, var(--shadow)}.cover .big{font-size:65px}.cover h2{font:900 1.8rem Quicksand;margin:5px;color:#99714d}.cover p{color:#a88a68;margin:4px}
+footer{text-align:center;color:#b29a7c;font-size:.78rem;padding:22px 0 0}
+.overlay{position:fixed;inset:0;background:linear-gradient(135deg,#fff5d8f5,#fff0f5f5);z-index:20;display:grid;place-items:center;padding:20px}.welcome{width:min(520px,100%);background:#fffdf7;border:1px solid #eadbb9;border-radius:30px;padding:30px;text-align:center;box-shadow:0 25px 80px #87684a25}.welcome .mascot{font-size:88px}.welcome h1{font:900 clamp(2rem,7vw,3rem) Quicksand;color:#9a704d;margin:7px 0}.welcome p{color:#9c8065;line-height:1.6}.welcome .btn{margin-top:10px;padding:13px 23px}
+.modal-backdrop{position:fixed;inset:0;background:#5b463b66;z-index:30;display:grid;place-items:center;padding:18px}.modal{background:#fffdf7;border-radius:22px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto;border:1px solid var(--line)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px;padding:8px}.side-label,.side-mascot{display:none}.navbtn{width:auto;white-space:nowrap;margin:0;padding:9px 12px}.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.hero{padding:20px}.shell{width:min(100% - 22px,700px);padding-top:13px}}
+@media(max-width:420px){.mood-grid{grid-template-columns:repeat(2,1fr)}.card{padding:15px}.brandmark{width:46px;height:46px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand"><div class="logo">🎀</div><div><h1>dear diary ♡</h1><p class="sub">little moments, little memories (˶ᵔ ᵕ ᵔ˶)</p></div></div>
-  <nav>
-    <button class="navbtn active" id="todayTab">♡ today</button>
-    <button class="navbtn" id="historyTab">✿ my entries</button>
-  </nav>
-</header>
-
-<section class="hero">
-  <h2 id="greeting">hello, sunshine!</h2>
-  <p>take a little moment for yourself. how's your world today?</p>
-  <div class="date" id="todayLabel"></div>
-</section>
-
-<main id="todayView">
-  <div class="grid">
-    <div>
-      <section class="card">
-        <h3>01. how are you feeling? ☁️</h3>
-        <p class="hint">choose the mood that feels closest today ♡</p>
-        <div class="moods" id="moods">
-          <button class="mood" data-mood="happy"><span>☀️</span>happy</button>
-          <button class="mood" data-mood="okay"><span>🌷</span>okay</button>
-          <button class="mood" data-mood="sad"><span>☁️</span>sad</button>
-          <button class="mood" data-mood="annoyed"><span>🌶️</span>annoyed</button>
-          <button class="mood" data-mood="anxious"><span>🫧</span>anxious</button>
-          <button class="mood" data-mood="tired"><span>🌙</span>tired</button>
-        </div>
-      </section>
-      <section class="card">
-        <h3>02. rate your day! ⭐</h3>
-        <p class="hint">one star = not great · five stars = amazing</p>
-        <div class="stars" id="stars" aria-label="rate your day">
-          <button class="star" data-star="1" aria-label="1 star">★</button><button class="star" data-star="2" aria-label="2 stars">★</button><button class="star" data-star="3" aria-label="3 stars">★</button><button class="star" data-star="4" aria-label="4 stars">★</button><button class="star" data-star="5" aria-label="5 stars">★</button>
-        </div>
-      </section>
-      <section class="card">
-        <h3>03. one good thing ♡</h3>
-        <p class="hint">even the tiniest happy moment counts.</p>
-        <textarea id="good" placeholder="something good that happened was..."></textarea>
-        <label for="bad">04. one not-so-good thing ☁️</label>
-        <textarea id="bad" placeholder="something that was difficult today..."></textarea>
-      </section>
-    </div>
-    <div>
-      <section class="card">
-        <h3>05. a random little thought ✿</h3>
-        <p class="hint">a fun fact, a thought, a memory, anything!</p>
-        <textarea id="random" placeholder="okay so basically..."></textarea>
-        <label for="extra">06. anything else? 🎀 <span style="font-weight:500;color:#b58a9d">(optional)</span></label>
-        <textarea id="extra" placeholder="one last thing i want to remember..."></textarea>
-        <div class="actions">
-          <button class="primary" id="saveBtn">save today's entry ♡</button>
-          <button class="softbtn" id="clearBtn">clear today</button>
-          <span class="status" id="saveStatus" aria-live="polite">autosaves on this device</span>
-        </div>
-      </section>
-      <aside class="side-note">
-        <strong>🌼 a tiny reminder</strong>
-        every day doesn't have to be perfect. you're allowed to have all kinds of days. (づ｡◕‿‿◕｡)づ
-      </aside>
-      <section class="card" style="margin-top:16px">
-        <h3>♡ your journal, your space</h3>
-        <p class="privacy">Entries are stored in this browser on this device. They are not sent to this website or shown to visitors. Clearing browser data may erase them, so export a backup occasionally.</p>
-        <button class="softbtn" id="exportBtn">download my entries</button>
-      </section>
-    </div>
-  </div>
-</main>
-
-<main id="historyView" class="hidden">
-  <section class="card">
-    <div class="history-head"><div><h3>✿ little memories</h3><p class="hint" style="margin:4px 0 0">all the days you've written about ♡</p></div><span id="entryCount" class="hint"></span></div>
-    <div id="entries"></div>
-  </section>
-</main>
-<footer>made with ♡ and a little sunshine · dear diary</footer>
+<div class="overlay" id="welcome">
+ <div class="welcome">
+  <div class="mascot" aria-label="Pompompurin mascot">🍮</div>
+  <div class="eyebrow">a little corner of the internet</div>
+  <h1>Sunny Side Up ♡</h1>
+  <p>your cozy little space for thoughts, plans, memories, and all the tiny things that make a day yours.</p>
+  <p class="muted">Pompompurin says: take your time. there's no rush. ☁️</p>
+  <button class="btn primary" id="enterBtn">open my journal ♡</button>
+ </div>
 </div>
-
+<div class="shell">
+ <header class="topbar">
+  <div class="brand"><div class="brandmark">🍮</div><div><h1>Sunny Side Up ♡</h1><p class="tagline">little moments, little memories (˶ᵔ ᵕ ᵔ˶)</p></div></div>
+  <div class="top-actions"><button class="btn small" id="exportBtn">↧ backup</button><label class="btn small" for="importFile" style="display:inline-flex;align-items:center;cursor:pointer">↥ restore</label><input id="importFile" type="file" accept="application/json" hidden><button class="btn small pink" id="homeBtn">⌂ home</button></div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="side-label">your little journal</div>
+   <button class="navbtn active" data-page="home">⌂ Home</button>
+   <button class="navbtn" data-page="diary">♡ Diary</button>
+   <button class="navbtn" data-page="school">✎ School</button>
+   <button class="navbtn" data-page="calendar">▦ Calendar</button>
+   <button class="navbtn" data-page="routines">☀ Routines</button>
+   <button class="navbtn" data-page="fortune">✧ Fortune Cookie Jar</button>
+   <button class="navbtn" data-page="favorites">♫ Music & Favorites</button>
+   <button class="navbtn" data-page="goals">☆ Goals & Bucket List</button>
+   <div class="side-mascot"><div class="mascot">🍮</div><p>your tiny reminder: small steps count, too. ♡</p></div>
+  </aside>
+  <main>
+   <section class="hero"><div class="eyebrow">welcome back, sunshine</div><h2 id="greeting">A little space to be yourself.</h2><p>What's on your mind today?</p><span class="date-pill" id="todayDate"></span></section>
+   <section class="page active" id="page-home">
+    <div class="page-head"><div><h2>your homepage ✿</h2><p>everything you need, tucked into one cozy place.</p></div></div>
+    <div class="grid">
+     <div class="cover"><div class="big">🍮</div><div class="eyebrow">your personal notebook</div><h2>Sunny Side Up</h2><p>open a page, leave a little memory.</p><div class="actions" style="justify-content:center"><button class="btn primary" data-go="diary">open diary ♡</button><button class="btn" data-go="school">check school ✎</button></div></div>
+     <div class="card"><h3>☀ today's little check-in</h3><p class="hint">A tiny pause just for you.</p><div id="homeCheckin" class="muted">No check-in saved yet today.</div><div class="actions"><button class="btn primary" data-go="routines">go to routines</button></div></div>
+     <div class="card"><h3>✎ school corner</h3><p class="hint">Your assignments at a glance.</p><div id="homeTasks" class="muted">No assignments yet. Add one whenever you need.</div><div class="actions"><button class="btn" data-go="school">open school planner</button></div></div>
+     <div class="card"><h3>✧ a little encouragement</h3><div class="quote" id="homeQuote">You don't have to do everything at once. One thing is enough.</div><div class="sticker-row" style="margin-top:12px"><span class="sticker">🌼</span><span class="sticker">🍮</span><span class="sticker">🎀</span><span class="sticker">☁️</span></div></div>
+    </div>
+   </section>
+   <section class="page" id="page-diary">
+    <div class="page-head"><div><h2>my diary ♡</h2><p>free-form pages for whatever you want to remember.</p></div><button class="btn primary" id="newEntryBtn">＋ new entry</button></div>
+    <div class="grid">
+     <div class="card"><h3 id="diaryFormTitle">a fresh page</h3><p class="hint">There are no rules for what belongs here.</p><div class="field"><label for="diaryTitle">page title</label><input id="diaryTitle" placeholder="a little title..."></div><div class="field"><label for="diaryBody">your thoughts</label><textarea id="diaryBody" style="min-height:220px" placeholder="dear diary..."></textarea></div><div class="actions"><button class="btn primary" id="saveEntryBtn">save page ♡</button><button class="btn" id="cancelEntryBtn">clear</button><span class="status" id="diaryStatus"></span></div></div>
+     <div class="card"><h3>past pages ✿</h3><p class="hint">Your saved diary entries, newest first.</p><div id="diaryList"></div></div>
+    </div>
+   </section>
+   <section class="page" id="page-school">
+    <div class="page-head"><div><h2>school planner ✎</h2><p>keep track of assignments without keeping it all in your head.</p></div></div>
+    <div class="grid">
+     <div class="card"><h3>add an assignment</h3><div class="field"><label for="taskName">assignment</label><input id="taskName" placeholder="e.g. finish ELA paragraph"></div><div class="row"><div class="field"><label for="taskClass">class / subject</label><input id="taskClass" placeholder="English"></div><div class="field"><label for="taskDue">due date</label><input id="taskDue" type="date"></div></div><div class="row"><div class="field"><label for="taskTeacher">teacher (optional)</label><input id="taskTeacher" placeholder="teacher name"></div><div class="field"><label for="taskPeriod">period (optional)</label><input id="taskPeriod" placeholder="e.g. 2"></div></div><button class="btn primary" id="addTaskBtn">add assignment ＋</button></div>
+     <div class="card"><h3>assignment progress</h3><p class="hint" id="taskProgressText">No assignments yet.</p><div class="progress"><span id="taskProgress"></span></div><div id="taskList"></div></div>
+    </div>
+   </section>
+   <section class="page" id="page-calendar">
+    <div class="page-head"><div><h2>little calendar ▦</h2><p>save dates you want to remember.</p></div></div>
+    <div class="grid">
+     <div class="card"><h3>add something to remember</h3><div class="field"><label for="eventName">what's happening?</label><input id="eventName" placeholder="birthday, game, deadline..."></div><div class="field"><label for="eventDate">date</label><input id="eventDate" type="date"></div><div class="field"><label for="eventNote">little note (optional)</label><input id="eventNote" placeholder="anything else?"></div><button class="btn primary" id="addEventBtn">save date ＋</button></div>
+     <div class="card"><h3>upcoming dates ♡</h3><div id="eventList"></div></div>
+    </div>
+   </section>
+   <section class="page" id="page-routines">
+    <div class="page-head"><div><h2>daily routines ☀</h2><p>gentle reminders, not rules. it's okay if a day looks different.</p></div></div>
+    <div class="grid">
+     <div class="card"><h3>today's little checklist</h3><p class="hint">Check off anything you feel like doing. You can change this list anytime.</p><div id="routineList"></div><div class="field"><label for="routineNew">add your own reminder</label><div class="row"><input id="routineNew" placeholder="something small..."><button class="btn fit" id="addRoutineBtn">＋</button></div></div><div class="muted" id="routineProgress"></div></div>
+     <div class="card"><h3>how are you feeling? ☁</h3><p class="hint">Pick the mood that feels closest. No mood is wrong.</p><div class="mood-grid" id="moodGrid"><button class="mood" data-mood="happy"><span>☀️</span>happy</button><button class="mood" data-mood="okay"><span>🌷</span>okay</button><button class="mood" data-mood="sad"><span>☁️</span>sad</button><button class="mood" data-mood="frustrated"><span>🌶️</span>frustrated</button><button class="mood" data-mood="anxious"><span>🫧</span>anxious</button><button class="mood" data-mood="tired"><span>🌙</span>tired</button></div><div class="field"><label for="checkinNote">anything you want to note? (optional)</label><textarea id="checkinNote" placeholder="today feels like..."></textarea></div><div class="actions"><button class="btn primary" id="saveCheckinBtn">save check-in ♡</button><span class="status" id="checkinStatus"></span></div></div>
+    </div>
+   </section>
+   <section class="page" id="page-fortune">
+    <div class="page-head"><div><h2>fortune cookie jar ✧</h2><p>a tiny thought to take with you.</p></div></div>
+    <div class="card" style="text-align:center;padding:30px"><div style="font-size:58px">🥠</div><div class="eyebrow">a little note from the jar</div><p class="quote" id="fortuneText">The smallest step still moves you forward.</p><button class="btn primary" id="fortuneBtn">pick a fortune ✨</button><p class="muted">Just for fun — take what feels helpful and leave the rest.</p></div>
+   </section>
+   <section class="page" id="page-favorites">
+    <div class="page-head"><div><h2>music & favorites ♫</h2><p>keep a little collection of things you love.</p></div></div>
+    <div class="grid">
+     <div class="card"><h3>add a favorite</h3><div class="field"><label for="favName">title</label><input id="favName" placeholder="song, movie, book, character..."></div><div class="row"><div class="field"><label for="favType">type</label><select id="favType"><option>Song</option><option>Movie</option><option>Show</option><option>Book</option><option>Character</option><option>Other</option></select></div><div class="field"><label for="favWhy">why you love it (optional)</label><input id="favWhy" placeholder="the vibes..."></div></div><button class="btn primary" id="addFavBtn">add to favorites ＋</button></div>
+     <div class="card"><h3>your collection ♡</h3><div id="favoriteList"></div></div>
+    </div>
+   </section>
+   <section class="page" id="page-goals">
+    <div class="page-head"><div><h2>goals & bucket list ☆</h2><p>big dreams, tiny plans, things you want to try.</p></div></div>
+    <div class="grid">
+     <div class="card"><h3>add something to your list</h3><div class="field"><label for="goalName">what would you like to do?</label><input id="goalName" placeholder="learn a new song, visit somewhere..."></div><div class="field"><label for="goalKind">list</label><select id="goalKind"><option>Goal</option><option>Bucket list</option><option>Someday</option></select></div><button class="btn primary" id="addGoalBtn">add to my list ＋</button></div>
+     <div class="card"><h3>your little dreams</h3><div id="goalList"></div></div>
+    </div>
+   </section>
+   <footer>made with ♡, sunshine, and Pompompurin · your entries stay in this browser</footer>
+  </main>
+ </div>
+</div>
 <script>
-const KEY = "dearDiaryEntries_v1";
-const today = new Date();
-const dateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const todayKey = dateKey(today);
-let activeKey = todayKey;
-const pretty = k => new Date(k+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-document.getElementById("todayLabel").textContent = pretty(activeKey);
-let mood = "", rating = 0;
-let entries = readEntries();
-function readEntries(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(entries))}
-function formData(){return {mood,rating,good:good.value.trim(),bad:bad.value.trim(),random:random.value.trim(),extra:extra.value.trim()}}
-const ids=["good","bad","random","extra"];
-const els=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
-const good=els.good,bad=els.bad,random=els.random,extra=els.extra;
-function setMood(v){mood=v;document.querySelectorAll(".mood").forEach(b=>b.classList.toggle("selected",b.dataset.mood===v))}
-function setRating(v){rating=v;document.querySelectorAll(".star").forEach(b=>b.classList.toggle("on",Number(b.dataset.star)<=v))}
-function loadToday(){
- const e=entries[activeKey]; if(!e)return;
- setMood(e.mood||"");setRating(e.rating||0);
- ids.forEach(id=>els[id].value=e[id]||"");
-}
-function save(show=true){
- const data=formData();
- if(!data.mood && !data.rating && !data.good && !data.bad && !data.random && !data.extra){delete entries[activeKey]}
- else {entries[activeKey]=data}
- persist();
- document.getElementById("saveStatus").textContent=show?"saved ♡":"autosaved";
- renderHistory();
-}
-document.querySelectorAll(".mood").forEach(b=>b.addEventListener("click",()=>{setMood(b.dataset.mood);save(false)}));
-document.querySelectorAll(".star").forEach(b=>b.addEventListener("click",()=>{setRating(Number(b.dataset.star));save(false)}));
-ids.forEach(id=>els[id].addEventListener("input",()=>save(false)));
-document.getElementById("saveBtn").addEventListener("click",()=>save(true));
-document.getElementById("clearBtn").addEventListener("click",()=>{
- if(!confirm("clear today's check-in? this can't be undone unless you exported it."))return;
- delete entries[activeKey];persist();mood="";rating=0;setMood("");setRating(0);ids.forEach(id=>els[id].value="");document.getElementById("saveStatus").textContent="cleared";renderHistory();
-});
-function switchTab(which){
- const hist=which==="history";
- document.getElementById("todayView").classList.toggle("hidden",hist);
- document.getElementById("historyView").classList.toggle("hidden",!hist);
- document.getElementById("todayTab").classList.toggle("active",!hist);
- document.getElementById("historyTab").classList.toggle("active",hist);
-}
-document.getElementById("todayTab").onclick=()=>switchTab("today");
-document.getElementById("historyTab").onclick=()=>{switchTab("history");renderHistory()};
-function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderHistory(){
- const root=document.getElementById("entries");
- const dates=Object.keys(entries).sort((a,b)=>b.localeCompare(a));
- document.getElementById("entryCount").textContent=`${dates.length} ${dates.length===1?"entry":"entries"}`;
- if(!dates.length){root.innerHTML='<div class="empty">🌷 no entries yet!<br>your little memories will appear here.</div>';return}
- root.innerHTML=dates.map(k=>{
-  const e=entries[k], moodText=e.mood||"no mood selected", stars="★".repeat(e.rating||0)+"☆".repeat(5-(e.rating||0));
-  return `<article class="entry"><div class="entrytop"><div><div class="entrydate">${pretty(k)}</div><small>${escapeHTML(moodText)} · <span style="color:#e9b849">${stars}</span></small></div><div class="entry-actions"><button class="tiny" data-edit="${k}">edit</button><button class="tiny" data-delete="${k}">delete</button></div></div>
-  ${e.good?`<p><b>♡ good:</b> ${escapeHTML(e.good)}</p>`:""}${e.bad?`<p><b>☁️ hard:</b> ${escapeHTML(e.bad)}</p>`:""}${e.random?`<p><b>✿ random:</b> ${escapeHTML(e.random)}</p>`:""}${e.extra?`<p><b>🎀 extra:</b> ${escapeHTML(e.extra)}</p>`:""}</article>`;
- }).join("");
- root.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{activeKey=b.dataset.edit;document.getElementById("todayLabel").textContent=pretty(activeKey)+(activeKey===todayKey?"":" · editing past entry");mood="";rating=0;ids.forEach(id=>els[id].value="");setMood("");setRating(0);loadToday();switchTab("today")});
- root.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("delete this entry?")){delete entries[b.dataset.delete];persist();renderHistory()}});
-}
-document.getElementById("exportBtn").onclick=()=>{
- const blob=new Blob([JSON.stringify(entries,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dear-diary-backup.json";a.click();URL.revokeObjectURL(url);
-};
-loadToday();renderHistory();
+const STORE='sunnySideUp_v1';
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fresh=()=>({diary:[],tasks:[],events:[],favorites:[],goals:[],routines:[{id:'water',text:'drink some water',done:false},{id:'food',text:'eat something',done:false},{id:'pause',text:'take a little break',done:false},{id:'tidy',text:'put away one thing',done:false}],checkins:{},moodToday:'',routineDate:todayKey()});
+let data;try{data={...fresh(),...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){data=fresh()}
+function save(){localStorage.setItem(STORE,JSON.stringify(data))}
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pretty=k=>new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+$('enterBtn').onclick=()=>$('welcome').classList.add('hidden');
+$('homeBtn').onclick=()=>go('home');
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function renderDiary(){const root=$('diaryList');if(!data.diary.length){root.innerHTML='<div class="empty">🍮 no pages yet. your first entry can start here.</div>';return}root.innerHTML=[...data.diary].sort((a,b)=>b.created-a.created).map(e=>`<article class="entry"><div class="entry-top"><strong>${safe(e.title||'untitled page')}</strong><span class="muted">${pretty(e.date)}</span></div><p>${safe(e.body)}</p><div class="tiny-actions"><button class="btn small" data-edit-entry="${e.id}">edit</button><button class="btn small danger" data-del-entry="${e.id}">delete</button></div></article>`).join('');root.querySelectorAll('[data-edit-entry]').forEach(b=>b.onclick=()=>editEntry(b.dataset.editEntry));root.querySelectorAll('[data-del-entry]').forEach(b=>b.onclick=()=>{data.diary=data.diary.filter(x=>x.id!==b.dataset.delEntry);save();renderDiary()})}
+let editingEntry=null;
+function clearEntry(){editingEntry=null;$('diaryTitle').value='';$('diaryBody').value='';$('diaryFormTitle').textContent='a fresh page';$('saveEntryBtn').textContent='save page ♡';$('diaryStatus').textContent=''}
+function editEntry(id){const e=data.diary.find(x=>x.id===id);if(!e)return;editingEntry=id;$('diaryTitle').value=e.title;$('diaryBody').value=e.body;$('diaryFormTitle').textContent='edit your page';$('saveEntryBtn').textContent='update page ♡';window.scrollTo({top:0,behavior:'smooth'})}
+$('newEntryBtn').onclick=clearEntry;$('cancelEntryBtn').onclick=clearEntry;
+$('saveEntryBtn').onclick=()=>{const title=$('diaryTitle').value.trim(),body=$('diaryBody').value.trim();if(!title&&!body){$('diaryStatus').textContent='write a little something first ♡';return}if(editingEntry){const e=data.diary.find(x=>x.id===editingEntry);if(e){e.title=title;e.body=body}}else data.diary.push({id:uid(),title,body,date:todayKey(),created:Date.now()});save();clearEntry();renderDiary();$('diaryStatus').textContent='saved ♡'};
+function renderTasks(){const root=$('taskList'),total=data.tasks.length,done=data.tasks.filter(t=>t.done).length;$('taskProgress').style.width=(total?done/total*100:0)+'%';$('taskProgressText').textContent=total?`${done} of ${total} assignments completed`:'No assignments yet.';if(!total){root.innerHTML='<div class="empty">🌷 your assignments will show up here.</div>';return}root.innerHTML=[...data.tasks].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(t=>`<div class="task"><div class="item-top"><label class="checkline"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span class="item-title" style="${t.done?'text-decoration:line-through;opacity:.6':''}">${safe(t.name)}</span></label><button class="btn small danger" data-del-task="${t.id}">remove</button></div><div class="muted">${safe(t.subject||'No subject')} · ${t.due?('Due '+pretty(t.due)):'No due date'} ${t.teacher?'· '+safe(t.teacher):''} ${t.period?'· Period '+safe(t.period):''}</div></div>`).join('');root.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{const t=data.tasks.find(x=>x.id===c.dataset.task);if(t)t.done=c.checked;save();renderTasks();renderHome()});root.querySelectorAll('[data-del-task]').forEach(b=>b.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==b.dataset.delTask);save();renderTasks();renderHome()})}
+$('addTaskBtn').onclick=()=>{const name=$('taskName').value.trim();if(!name){$('taskName').focus();return}data.tasks.push({id:uid(),name,subject:$('taskClass').value.trim(),due:$('taskDue').value,teacher:$('taskTeacher').value.trim(),period:$('taskPeriod').value.trim(),done:false});['taskName','taskClass','taskDue','taskTeacher','taskPeriod'].forEach(id=>$(id).value='');save();renderTasks();renderHome()};
+function renderEvents(){const root=$('eventList');if(!data.events.length){root.innerHTML='<div class="empty">🗓️ no dates saved yet.</div>';return}root.innerHTML=[...data.events].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class="event"><div class="item-top"><strong class="item-title">${safe(e.name)}</strong><button class="btn small danger" data-del-event="${e.id}">remove</button></div><div class="muted">${pretty(e.date)} ${e.note?'· '+safe(e.note):''}</div></div>`).join('');root.querySelectorAll('[data-del-event]').forEach(b=>b.onclick=()=>{data.events=data.events.filter(x=>x.id!==b.dataset.delEvent);save();renderEvents()})}
+$('addEventBtn').onclick=()=>{const name=$('eventName').value.trim(),date=$('eventDate').value,note=$('eventNote').value.trim();if(!name||!date)return;$('eventName').value='';$('eventDate').value='';$('eventNote').value='';data.events.push({id:uid(),name,date,note});save();renderEvents()};
+function renderRoutines(){if(data.routineDate!==todayKey()){data.routineDate=todayKey();data.routines.forEach(r=>r.done=false);save()}const root=$('routineList');root.innerHTML=data.routines.map(r=>`<div class="routine"><div class="item-top"><label class="checkline"><input type="checkbox" data-routine="${r.id}" ${r.done?'checked':''}><span style="${r.done?'text-decoration:line-through;opacity:.6':''}">${safe(r.text)}</span></label><button class="btn small danger" data-del-routine="${r.id}">×</button></div></div>`).join('')||'<div class="empty">add a reminder whenever you like.</div>';const done=data.routines.filter(r=>r.done).length;$('routineProgress').textContent=`${done} of ${data.routines.length} little reminders checked off.`;root.querySelectorAll('[data-routine]').forEach(c=>c.onchange=()=>{const r=data.routines.find(x=>x.id===c.dataset.routine);if(r)r.done=c.checked;save();renderRoutines()});root.querySelectorAll('[data-del-routine]').forEach(b=>b.onclick=()=>{data.routines=data.routines.filter(x=>x.id!==b.dataset.delRoutine);save();renderRoutines()})}
+$('addRoutineBtn').onclick=()=>{const text=$('routineNew').value.trim();if(!text)return;data.routines.push({id:uid(),text,done:false});$('routineNew').value='';save();renderRoutines()};
+document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{data.moodToday=b.dataset.mood;document.querySelectorAll('[data-mood]').forEach(x=>x.classList.toggle('selected',x.dataset.mood===data.moodToday));save()});
+function renderCheckin(){const c=data.checkins[todayKey()]||{};data.moodToday=c.mood||data.moodToday||'';document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.mood===data.moodToday));$('checkinNote').value=c.note||'';$('checkinStatus').textContent=c.mood?'today’s check-in is saved ♡':''}
+$('saveCheckinBtn').onclick=()=>{const mood=data.moodToday;if(!mood){$('checkinStatus').textContent='choose a mood first ♡';return}data.checkins[todayKey()]={mood,note:$('checkinNote').value.trim()};save();$('checkinStatus').textContent='saved ♡';renderHome()};
+const fortunes=['You do not have to do everything at once.','A small beginning is still a beginning.','Make room for things that make you feel like yourself.','You are allowed to take the day one step at a time.','Something ordinary might become a favorite memory.','Rest is part of the plan, too.','Your ideas deserve a little space to grow.','You can try again whenever you are ready.','A kind word can brighten a whole afternoon.','Tiny progress is still progress.'];
+$('fortuneBtn').onclick=()=>{$('fortuneText').textContent=fortunes[Math.floor(Math.random()*fortunes.length)]};
+function renderFavorites(){const root=$('favoriteList');if(!data.favorites.length){root.innerHTML='<div class="empty">🎧 your favorites will live here.</div>';return}root.innerHTML=data.favorites.map(f=>`<div class="list-item"><div class="item-top"><strong class="item-title">${safe(f.name)}</strong><button class="btn small danger" data-del-fav="${f.id}">remove</button></div><div class="muted">${safe(f.type)} ${f.why?'· '+safe(f.why):''}</div></div>`).join('');root.querySelectorAll('[data-del-fav]').forEach(b=>b.onclick=()=>{data.favorites=data.favorites.filter(x=>x.id!==b.dataset.delFav);save();renderFavorites()})}
+$('addFavBtn').onclick=()=>{const name=$('favName').value.trim();if(!name)return;data.favorites.push({id:uid(),name,type:$('favType').value,why:$('favWhy').value.trim()});$('favName').value='';$('favWhy').value='';save();renderFavorites()};
+function renderGoals(){const root=$('goalList');if(!data.goals.length){root.innerHTML='<div class="empty">⭐ every list starts with one idea.</div>';return}root.innerHTML=data.goals.map(g=>`<div class="goal"><div class="item-top"><label class="checkline"><input type="checkbox" data-goal="${g.id}" ${g.done?'checked':''}><span style="${g.done?'text-decoration:line-through;opacity:.6':''}">${safe(g.name)}</span></label><button class="btn small danger" data-del-goal="${g.id}">remove</button></div><div class="muted">${safe(g.kind)}</div></div>`).join('');root.querySelectorAll('[data-goal]').forEach(c=>c.onchange=()=>{const g=data.goals.find(x=>x.id===c.dataset.goal);if(g)g.done=c.checked;save();renderGoals()});root.querySelectorAll('[data-del-goal]').forEach(b=>b.onclick=()=>{data.goals=data.goals.filter(x=>x.id!==b.dataset.delGoal);save();renderGoals()})}
+$('addGoalBtn').onclick=()=>{const name=$('goalName').value.trim();if(!name)return;data.goals.push({id:uid(),name,kind:$('goalKind').value,done:false});$('goalName').value='';save();renderGoals()};
+function renderHome(){const c=data.checkins[todayKey()];$('homeCheckin').textContent=c?`${c.mood} ${c.note?'— '+c.note:''}`:'No check-in saved yet today.';const pending=data.tasks.filter(t=>!t.done);$('homeTasks').textContent=pending.length?`${pending.length} assignment${pending.length===1?'':'s'} still in progress. Next: ${pending[0].name}`:'No unfinished assignments. Nice work!';}
+function renderAll(){renderDiary();renderTasks();renderEvents();renderRoutines();renderCheckin();renderFavorites();renderGoals();renderHome()}
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sunny-side-up-backup.json';a.click();URL.revokeObjectURL(url)};
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const imported=JSON.parse(await file.text());if(!imported||typeof imported!=='object')throw Error();data={...fresh(),...imported};save();renderAll();alert('Your Sunny Side Up backup has been restored ♡')}catch(err){alert('That file could not be read as a Sunny Side Up backup.')}e.target.value=''};
+renderAll();
 </script>
 </body>
 </html>
